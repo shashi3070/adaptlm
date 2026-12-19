@@ -10,7 +10,7 @@ ColexPand (`shashi0001/colexpand-column-expander-2.0b`) is treated only as a ref
 python -m pip install -r requirements.txt
 ```
 
-On Kaggle, install the same requirements from the notebook after selecting a GPU T4 x2 accelerator.
+On Kaggle, select **GPU T4 x2**, set **Internet On**, and add `shashi3070/adaptlm` via **Add Data → GitHub**. The notebook automatically copies that repo into `/kaggle/working/adaptlm`. If the real pharma dataset files are absent, it automatically switches to the committed smoke datasets and tiny model so **Run All** completes end-to-end; set `ADAPTLM_FORCE_SMOKE=1` to force that mode. Add the real dataset files before running if you want Qwen3-1.7B-Base results.
 
 ## Layout
 
