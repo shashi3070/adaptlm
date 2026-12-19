@@ -93,10 +93,16 @@ class AdaptiveController:
                 for e in self.candidates
                 if e.example_id not in {s.example_id for s in self.selected}
             ]
+            if not available:
+                self.logger.log("iteration_stopped", iteration=it, reason="no_candidates")
+                break
             bundle: ScoreBundle = self.scorer.score(available, self.selected)
             chosen = self.scorer.select(
                 available, self.cfg.controller.examples_per_iteration, bundle
             )
+            if not chosen:
+                self.logger.log("iteration_stopped", iteration=it, reason="no_selection")
+                break
             self.selected.extend(chosen)
             save_jsonl(
                 self.paths.reports / f"selected_iter_{it}.jsonl", [e.to_dict() for e in chosen]
