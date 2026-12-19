@@ -18,7 +18,9 @@ On Kaggle, install the same requirements from the notebook after selecting a GPU
 - `src/adaptlm/`: data, selection, training, validation, controller, and monitoring packages.
 - `scripts/`: executable entrypoints.
 - `notebooks/AdaptLM_Kaggle_Dual_GPU.ipynb`: executable dual-GPU Kaggle notebook.
-- `docs/`: methodology, experimental design, DDP, selection, continual learning, and evaluation notes.
+- `docs/`: methodology, experimental design, DDP, selection, continual learning, evaluation, and framework architecture notes.
+- `docs/framework_architecture.md`: comprehensive Mermaid diagrams, module map, data/control flow, DDP runtime, experiments, outputs, and verification status.
+- `docs/framework_architecture.png`: high-resolution framework architecture image.
 - `tests/`: unit and integration tests.
 - `reports/`: implementation report and generated artifacts.
 
