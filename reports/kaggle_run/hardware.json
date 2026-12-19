@@ -1,0 +1,24 @@
+{
+  "cuda_available": true,
+  "torch_cuda_version": "13.0",
+  "gpu_count": 2,
+  "gpus": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "memory_total_gb": 14.56,
+      "utilization_percent": 0,
+      "available": true
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "memory_total_gb": 14.56,
+      "utilization_percent": 0,
+      "available": true
+    }
+  ],
+  "cpu_count": 4,
+  "ram_gb": 28.71,
+  "disk_free_gb": 19.5
+}

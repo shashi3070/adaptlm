@@ -1,0 +1,6 @@
+{
+  "config": "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+  "model_name": "Qwen/Qwen3-1.7B-Base",
+  "mode": "compact_real_kaggle",
+  "nproc": 2
+}

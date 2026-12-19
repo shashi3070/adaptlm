@@ -1,0 +1,209 @@
+{
+  "domain": {
+    "count": 18,
+    "exact_match": 0.0,
+    "word_accuracy": 0.24619125427948957,
+    "semantic": 0.35754434472053415
+  },
+  "per_category": {
+    "healthcare": {
+      "count": 6,
+      "exact_match": 0.0
+    },
+    "payer": {
+      "count": 3,
+      "exact_match": 0.0
+    },
+    "prescriber": {
+      "count": 4,
+      "exact_match": 0.0
+    },
+    "diagnosis": {
+      "count": 1,
+      "exact_match": 0.0
+    },
+    "encounter": {
+      "count": 1,
+      "exact_match": 0.0
+    },
+    "patient": {
+      "count": 3,
+      "exact_match": 0.0
+    }
+  },
+  "errors": [
+    {
+      "example_id": "validation_961ae4baa613",
+      "category": "healthcare",
+      "prediction": "1000000000000000000000000000000",
+      "reference": "county code",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_8063c1cf648b",
+      "category": "healthcare",
+      "prediction": "\"Alzheimer's disease\"\nshort: \"Alzheimer's disease\"\nsynonyms: [\"Alzheimer's disease\", \"Alzheimer's disease, dementia\", \"",
+      "reference": "chronic condition: alzheimer or related disorders or senile",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_f28064a18952",
+      "category": "payer",
+      "prediction": "clm_pmt_amt\nshort: clm_pmt_amt\ntype: float\ndescription: 'Amount of the claim payment'\ndomain: pharma",
+      "reference": "claim payment amount",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "validation_ac8c3098c8d6",
+      "category": "payer",
+      "prediction": "icd9_dgns_cd_5\nshort: icd9_dgns_cd_5\ntype: code\ncategory: pharma\ndescription",
+      "reference": "claim diagnosis code 5",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "validation_9cebfbd30ddf",
+      "category": "prescriber",
+      "prediction": "prf_physn_npi_1\nshort: prf_physn_npi_1\ntype: prf_physn_npi_1\ncategory",
+      "reference": "provider physician national provider identifier number 1",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_138ffa7d2b94",
+      "category": "prescriber",
+      "prediction": "prf_physn_npi_3\nshort: prf_physn_npi_3\ntype: prf_physn_npi_3\ncategory",
+      "reference": "provider physician national provider identifier number 3",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_bb228c5f1d27",
+      "category": "prescriber",
+      "prediction": "prf_physn_npi_9\nshort: prf_physn_npi_9\ntype: prf_physn_npi_9\ncategory",
+      "reference": "provider physician national provider identifier number 9",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_0495f9b347b2",
+      "category": "prescriber",
+      "prediction": "tax_num_9\ntype: string\ndescription: Tax number\nrequired: true\nmin_length: 10\nmax_length: 10",
+      "reference": "provider institution tax number 9",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "validation_19241abbac5c",
+      "category": "diagnosis",
+      "prediction": "HCPCS Code 11\nshort: HCPCS Code 11\ncategory: pharma\nsubcategory: HCPCS Code 11\ndescription:",
+      "reference": "line hcfa common procedure coding system 11",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_20a112add454",
+      "category": "healthcare",
+      "prediction": "Allgemeine Sicherheitsstufe 2\nshort: Allgemeine Sicherheitsstufe 2\nlong: Allgemeine Sicherheitsstufe",
+      "reference": "severity of the second reaction: mild, moderate, or severe",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_6e2f3512fd08",
+      "category": "healthcare",
+      "prediction": "clm_departmentid\ntype: int\ndescription: Department ID\ndefault: 0\nrequired: false\nnullable: true\ncomment: Department ID",
+      "reference": "placeholder for department",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "validation_1ddc47f827d8",
+      "category": "encounter",
+      "prediction": "clm_appointmentid\ntype: string\ndescription: Appointment ID\nrequired: true\ndefault: \nmin: 1\nmax: 10",
+      "reference": "foreign key to the encounter",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_77f80db85693",
+      "category": "payer",
+      "prediction": "clm_outstanding2\nshort: clm_outstanding2\ntype: numeric\nunit: \ndescription: \n  - \n    - \n      -",
+      "reference": "total amount of money owed by secondary insurance",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_8630fdff884a",
+      "category": "healthcare",
+      "prediction": "Observed category\nshort: obs_category\ntype: string\ndescription: |\n  The observed category of the drug.\n  The observed category of the drug.",
+      "reference": "observation category",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "validation_0eaf5e2528f9",
+      "category": "healthcare",
+      "prediction": "org_id\ntype: string\ndescription: |-\n  The organization ID of the organization that the user belongs to.\n  This is the same as the org",
+      "reference": "primary key of the organization",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "validation_c405d6aa5ae6",
+      "category": "patient",
+      "prediction": "pat_id\ntype: string\ndescription: Patient ID\nrequired: true\nexample: 1234567890\npattern:",
+      "reference": "primary key. unique identifier of the patient",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_f7ed08aaa5d1",
+      "category": "patient",
+      "prediction": "payr_trn_end_date\ntype: date\ndescription: Payr Transaction End Date\ndefault: 0000-00-00",
+      "reference": "the year the coverage ended (inclusive)",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "validation_209755c68093",
+      "category": "patient",
+      "prediction": "payr_uncovered_immunizations\nshort: payr_uncovered_immunizations\ntype: table\ndescription: Payr Uncovered Immunizations\nsource",
+      "reference": "the number of immunizations not paid for by this payer, and paid out of pocket by patients",
+      "type": "domain_confusion"
+    }
+  ],
+  "error_analysis": {
+    "error_types": {
+      "domain_confusion": 12,
+      "incorrect_expansion": 6
+    },
+    "category_accuracy": {
+      "healthcare": 0.0,
+      "payer": 0.0,
+      "prescriber": 0.0,
+      "diagnosis": 0.0,
+      "encounter": 0.0,
+      "patient": 0.0
+    },
+    "weakest_categories": [
+      [
+        "healthcare",
+        0.0
+      ],
+      [
+        "payer",
+        0.0
+      ],
+      [
+        "prescriber",
+        0.0
+      ],
+      [
+        "diagnosis",
+        0.0
+      ],
+      [
+        "encounter",
+        0.0
+      ]
+    ],
+    "recommended_focus": [
+      "healthcare",
+      "payer",
+      "prescriber"
+    ]
+  },
+  "general": {
+    "count": 200,
+    "exact_match": 0.0,
+    "word_accuracy": 0.33543452380952393,
+    "semantic": 0.0
+  }
+}

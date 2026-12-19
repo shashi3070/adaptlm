@@ -1,0 +1,7 @@
+allocated_gb,batch_size_per_gpu,device,effective_global_batch_size,gpu_util_percent,local_rank,rank,reserved_gb,step,steps_per_second,throughput_examples_per_second,timestamp,world_size
+3.3236,1,cuda:0,16,,0,0,4.1328,10,0.227,3.634,1580.030736094,2
+3.3224,1,cuda:0,16,,0,0,4.1328,20,0.283,4.524,1615.400161645,2
+3.3262,1,cuda:0,16,,0,0,4.1328,30,0.275,4.398,1651.782385635,2
+3.3224,1,cuda:0,16,,0,0,4.1328,10,0.0,0.0,1716.390156956,2
+3.3224,1,cuda:0,16,,0,0,4.1328,20,0.283,4.526,1751.737616355,2
+3.323,1,cuda:0,16,,0,0,4.1328,30,0.278,4.449,1787.702999376,2

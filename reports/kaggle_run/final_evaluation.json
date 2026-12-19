@@ -1,0 +1,207 @@
+{
+  "domain": {
+    "count": 16,
+    "exact_match": 0.0,
+    "word_accuracy": 0.1754982864357864,
+    "semantic": 0.4604645518120378
+  },
+  "per_category": {
+    "healthcare": {
+      "count": 5,
+      "exact_match": 0.0
+    },
+    "diagnosis": {
+      "count": 3,
+      "exact_match": 0.0
+    },
+    "payer": {
+      "count": 2,
+      "exact_match": 0.0
+    },
+    "patient": {
+      "count": 4,
+      "exact_match": 0.0
+    },
+    "encounter": {
+      "count": 1,
+      "exact_match": 0.0
+    },
+    "drug": {
+      "count": 1,
+      "exact_match": 0.0
+    }
+  },
+  "errors": [
+    {
+      "example_id": "test_real_c7e96e67a487",
+      "category": "healthcare",
+      "prediction": "cetirizine",
+      "reference": "computed tomography",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_792605e0b25f",
+      "category": "healthcare",
+      "prediction": "spironolactone",
+      "reference": "chronic condition: stroke/transient ischemic attack",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_030d4b136bee",
+      "category": "healthcare",
+      "prediction": "line number, number of charges, payment amount 1",
+      "reference": "line nch payment amount 1",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "test_real_af80a068e053",
+      "category": "diagnosis",
+      "prediction": "healthcare common procedure coding system code 13",
+      "reference": "line hcfa common procedure coding system 13",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "test_real_7bdcaae782ed",
+      "category": "diagnosis",
+      "prediction": "allergen type",
+      "reference": "identify entry as an allergy or intolerance",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_da1aa93dadb3",
+      "category": "payer",
+      "prediction": "claim servicedate",
+      "reference": "the date of the services on the claim",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_82872e6fb175",
+      "category": "patient",
+      "prediction": "claim outstanding",
+      "reference": "total amount of money owed by patient",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_bc63c9e721d0",
+      "category": "patient",
+      "prediction": "devicestart",
+      "reference": "the date and time the device was associated to the patient",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_fe444cfc30b5",
+      "category": "healthcare",
+      "prediction": "devicestop",
+      "reference": "the date and time the device was removed, if applicable",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_e7cc8d8fe962",
+      "category": "encounter",
+      "prediction": "encopres",
+      "reference": "the date and time the encounter concluded",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_27c019537ece",
+      "category": "drug",
+      "prediction": "encounter base encounter cost",
+      "reference": "the base cost of the encounter, not including any line item costs related to medications, immunizations, procedures, or other services",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_873bb2193966",
+      "category": "healthcare",
+      "prediction": "organization address",
+      "reference": "organization's street address without commas or newlines",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_34767d54ff68",
+      "category": "patient",
+      "prediction": "patent last name",
+      "reference": "last or surname of the patient",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_54d01280dbd8",
+      "category": "patient",
+      "prediction": "patent filing fips code",
+      "reference": "patient's fips county code",
+      "type": "incorrect_expansion"
+    },
+    {
+      "example_id": "test_real_d50fa39f5f17",
+      "category": "payer",
+      "prediction": "payor covered immunizations",
+      "reference": "the number of immunizations paid for by this payer",
+      "type": "domain_confusion"
+    },
+    {
+      "example_id": "test_real_b5b27a1bf502",
+      "category": "diagnosis",
+      "prediction": "process reason code",
+      "reference": "diagnosis code from snomed-ct specifying why this procedure was performed",
+      "type": "domain_confusion"
+    }
+  ],
+  "error_analysis": {
+    "error_types": {
+      "domain_confusion": 13,
+      "incorrect_expansion": 3
+    },
+    "category_accuracy": {
+      "healthcare": 0.0,
+      "diagnosis": 0.0,
+      "payer": 0.0,
+      "patient": 0.0,
+      "encounter": 0.0,
+      "drug": 0.0
+    },
+    "weakest_categories": [
+      [
+        "healthcare",
+        0.0
+      ],
+      [
+        "diagnosis",
+        0.0
+      ],
+      [
+        "payer",
+        0.0
+      ],
+      [
+        "patient",
+        0.0
+      ],
+      [
+        "encounter",
+        0.0
+      ]
+    ],
+    "recommended_focus": [
+      "healthcare",
+      "diagnosis",
+      "payer"
+    ]
+  },
+  "general": {
+    "count": 200,
+    "exact_match": 0.26,
+    "word_accuracy": 0.3911785714285713,
+    "semantic": 0.26
+  },
+  "real_world": {
+    "overall": {
+      "count": 16,
+      "exact_match": 0.0,
+      "word_accuracy": 0.1754982864357864,
+      "semantic": 0.4604645518120378
+    },
+    "unseen_abbreviation": null,
+    "unseen_combination": null,
+    "ood": null,
+    "real_schema": null
+  }
+}

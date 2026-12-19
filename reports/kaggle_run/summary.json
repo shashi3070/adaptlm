@@ -1,0 +1,178 @@
+{
+  "experiment": "E7_adaptive",
+  "mode": "compact_real_kaggle",
+  "model_name": "Qwen/Qwen3-1.7B-Base",
+  "generated_at": "2026-12-19T21:26:05.355937+00:00",
+  "hardware": {
+    "cuda_available": true,
+    "torch_cuda_version": "13.0",
+    "gpu_count": 2,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "memory_total_gb": 14.56,
+        "utilization_percent": 0,
+        "available": true
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "memory_total_gb": 14.56,
+        "utilization_percent": 0,
+        "available": true
+      }
+    ],
+    "cpu_count": 4,
+    "ram_gb": 28.71,
+    "disk_free_gb": 19.5
+  },
+  "data_manifest": {
+    "source": "datasets/pharma_real",
+    "counts": {
+      "synthetic_train": 600,
+      "verified_train": 300,
+      "validation": 18,
+      "test_real": 16,
+      "general_replay": 200
+    },
+    "files": {
+      "synthetic_train": "/kaggle/working/adaptlm/datasets/pharma_real/train_synthetic.jsonl",
+      "verified_train": "/kaggle/working/adaptlm/datasets/pharma_real/train_verified.jsonl",
+      "validation": "/kaggle/working/adaptlm/datasets/pharma_real/validation.jsonl",
+      "test": "/kaggle/working/adaptlm/datasets/pharma_real/test_real.jsonl",
+      "general_replay": "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl"
+    },
+    "final_test_isolation": "final test used only by final evaluation"
+  },
+  "run_metadata": {
+    "config": "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+    "model_name": "Qwen/Qwen3-1.7B-Base",
+    "mode": "compact_real_kaggle",
+    "nproc": 2
+  },
+  "status": {
+    "train": {
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc_per_node",
+        "2",
+        "/kaggle/working/adaptlm/scripts/train.py",
+        "--config",
+        "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+        "--train-file",
+        "/kaggle/working/adaptlm/datasets/pharma_real/train_synthetic.jsonl",
+        "--eval-file",
+        "/kaggle/working/adaptlm/datasets/pharma_real/validation.jsonl",
+        "--output-dir",
+        "/kaggle/working/adaptlm/outputs/kaggle_run"
+      ],
+      "returncode": 0
+    },
+    "adaptive": {
+      "command": [
+        "/usr/bin/python3",
+        "/kaggle/working/adaptlm/scripts/run_adaptive.py",
+        "--config",
+        "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+        "--train-file",
+        "/kaggle/working/adaptlm/datasets/pharma_real/train_synthetic.jsonl",
+        "--domain-eval",
+        "/kaggle/working/adaptlm/datasets/pharma_real/validation.jsonl",
+        "--general-eval",
+        "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl",
+        "--general-replay",
+        "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl",
+        "--output-dir",
+        "/kaggle/working/adaptlm/outputs/kaggle_run/adaptive"
+      ],
+      "returncode": 0
+    },
+    "final_evaluation": {
+      "command": [
+        "/usr/bin/python3",
+        "/kaggle/working/adaptlm/scripts/evaluate.py",
+        "--config",
+        "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+        "--model-name",
+        "/kaggle/working/adaptlm/outputs/kaggle_run/adaptive/checkpoints/final",
+        "--test-file",
+        "/kaggle/working/adaptlm/datasets/pharma_real/test_real.jsonl",
+        "--real-file",
+        "/kaggle/working/adaptlm/datasets/pharma_real/test_real.jsonl",
+        "--general-file",
+        "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl",
+        "--output-dir",
+        "/kaggle/working/adaptlm/outputs/kaggle_run"
+      ],
+      "returncode": 0
+    }
+  },
+  "baseline_metrics": {
+    "domain.count": 18.0,
+    "domain.exact_match": 0.0,
+    "domain.word_accuracy": 0.24619125427948957,
+    "domain.semantic": 0.35754434472053415,
+    "general.count": 200.0,
+    "general.exact_match": 0.0,
+    "general.word_accuracy": 0.33543452380952393,
+    "general.semantic": 0.0
+  },
+  "final_metrics": {
+    "domain.count": 16.0,
+    "domain.exact_match": 0.0,
+    "domain.word_accuracy": 0.1754982864357864,
+    "domain.semantic": 0.4604645518120378,
+    "general.count": 200.0,
+    "general.exact_match": 0.26,
+    "general.word_accuracy": 0.3911785714285713,
+    "general.semantic": 0.26,
+    "real_world.overall.count": 16.0,
+    "real_world.overall.exact_match": 0.0,
+    "real_world.overall.word_accuracy": 0.1754982864357864,
+    "real_world.overall.semantic": 0.4604645518120378
+  },
+  "deltas": {
+    "domain.exact_match": 0.0,
+    "domain.word_accuracy": -0.070693,
+    "domain.semantic": 0.10292,
+    "general.exact_match": 0.26,
+    "general.semantic": 0.26
+  },
+  "adaptive": {
+    "selected_total": 600,
+    "iterations": 1,
+    "initial_domain_exact_match": 0.0,
+    "final_domain_exact_match": 0.05555555555555555,
+    "initial_general_exact_match": 0.0,
+    "final_general_exact_match": 0.26,
+    "total_seconds": 764.1063360540002,
+    "decisions": [
+      "wait"
+    ],
+    "replay_ratios": [
+      0.15
+    ]
+  },
+  "gpu": {
+    "samples": 6,
+    "max_allocated_gb": 3.326,
+    "last_allocated_gb": 3.323,
+    "max_utilization_percent": 0.0
+  },
+  "artifacts": {
+    "baseline_evaluation.json": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/baseline_evaluation.json",
+    "final_evaluation.json": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/final_evaluation.json",
+    "adaptive_report.json": "/kaggle/working/adaptlm/outputs/kaggle_run/adaptive/reports/adaptive_report.json",
+    "hardware.json": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/hardware.json",
+    "run_status.json": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/run_status.json",
+    "data_manifest.json": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/data_manifest.json",
+    "run_metadata.json": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/run_metadata.json",
+    "metrics.csv": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/metrics.csv",
+    "accuracy_comparison.png": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/accuracy_comparison.png",
+    "gpu_memory.png": "/kaggle/working/adaptlm/outputs/kaggle_run/reports/gpu_memory.png"
+  }
+}

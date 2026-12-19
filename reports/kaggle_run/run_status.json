@@ -1,0 +1,60 @@
+{
+  "train": {
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nproc_per_node",
+      "2",
+      "/kaggle/working/adaptlm/scripts/train.py",
+      "--config",
+      "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+      "--train-file",
+      "/kaggle/working/adaptlm/datasets/pharma_real/train_synthetic.jsonl",
+      "--eval-file",
+      "/kaggle/working/adaptlm/datasets/pharma_real/validation.jsonl",
+      "--output-dir",
+      "/kaggle/working/adaptlm/outputs/kaggle_run"
+    ],
+    "returncode": 0
+  },
+  "adaptive": {
+    "command": [
+      "/usr/bin/python3",
+      "/kaggle/working/adaptlm/scripts/run_adaptive.py",
+      "--config",
+      "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+      "--train-file",
+      "/kaggle/working/adaptlm/datasets/pharma_real/train_synthetic.jsonl",
+      "--domain-eval",
+      "/kaggle/working/adaptlm/datasets/pharma_real/validation.jsonl",
+      "--general-eval",
+      "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl",
+      "--general-replay",
+      "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl",
+      "--output-dir",
+      "/kaggle/working/adaptlm/outputs/kaggle_run/adaptive"
+    ],
+    "returncode": 0
+  },
+  "final_evaluation": {
+    "command": [
+      "/usr/bin/python3",
+      "/kaggle/working/adaptlm/scripts/evaluate.py",
+      "--config",
+      "/kaggle/working/adaptlm/configs/pharma_qwen.yaml",
+      "--model-name",
+      "/kaggle/working/adaptlm/outputs/kaggle_run/adaptive/checkpoints/final",
+      "--test-file",
+      "/kaggle/working/adaptlm/datasets/pharma_real/test_real.jsonl",
+      "--real-file",
+      "/kaggle/working/adaptlm/datasets/pharma_real/test_real.jsonl",
+      "--general-file",
+      "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl",
+      "--output-dir",
+      "/kaggle/working/adaptlm/outputs/kaggle_run"
+    ],
+    "returncode": 0
+  }
+}

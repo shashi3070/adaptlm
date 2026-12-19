@@ -1,0 +1,2 @@
+domain.count,domain.exact_match,domain.semantic,domain.word_accuracy,experiment,general.count,general.exact_match,general.semantic,general.word_accuracy,real_world.overall.count,real_world.overall.exact_match,real_world.overall.semantic,real_world.overall.word_accuracy
+16.0,0.0,0.4604645518120378,0.1754982864357864,E7_adaptive,200.0,0.26,0.26,0.3911785714285713,16.0,0.0,0.4604645518120378,0.1754982864357864

@@ -1,0 +1,18 @@
+{
+  "source": "datasets/pharma_real",
+  "counts": {
+    "synthetic_train": 600,
+    "verified_train": 300,
+    "validation": 18,
+    "test_real": 16,
+    "general_replay": 200
+  },
+  "files": {
+    "synthetic_train": "/kaggle/working/adaptlm/datasets/pharma_real/train_synthetic.jsonl",
+    "verified_train": "/kaggle/working/adaptlm/datasets/pharma_real/train_verified.jsonl",
+    "validation": "/kaggle/working/adaptlm/datasets/pharma_real/validation.jsonl",
+    "test": "/kaggle/working/adaptlm/datasets/pharma_real/test_real.jsonl",
+    "general_replay": "/kaggle/working/adaptlm/datasets/pharma_real/general_replay.jsonl"
+  },
+  "final_test_isolation": "final test used only by final evaluation"
+}
