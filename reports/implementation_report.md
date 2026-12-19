@@ -61,7 +61,7 @@ These numbers are deliberately reported as smoke-test observations from a random
 
 ## Local compact-real Qwen execution
 
-`scripts/run_local_suite.py --config configs/local_6gb.yaml --output-dir outputs/local_suite --summary-dir reports/local_suite` was executed with Qwen/Qwen3-1.7B-Base, LoRA, fp16, gradient checkpointing, 64-token sequences, two optimizer steps, one adaptive iteration, and two selected examples on one RTX 3050 6GB GPU. Hub kernels were disabled to avoid a missing `triton` dependency in Transformers 5.27.1.
+`scripts/run_local_suite.py --config configs/local_6gb.yaml --output-dir outputs/local_suite --summary-dir reports/local_suite` was executed with Qwen/Qwen3-1.7B-Base, LoRA, fp16, gradient checkpointing, 64-token sequences, two optimizer steps, one adaptive iteration, and two selected examples on one RTX 3050 6GB GPU. Hub kernels were disabled to avoid a missing `triton` dependency in Transformers 5.27.1. Kaggle additionally uninstalls its preinstalled `torchao 0.10.0` and pins PEFT below 0.19 because newer PEFT releases reject that optional package while injecting LoRA layers.
 
 Observed artifacts in `reports/local_suite/`:
 
