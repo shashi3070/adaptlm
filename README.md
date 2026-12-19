@@ -10,7 +10,7 @@ ColexPand (`shashi0001/colexpand-column-expander-2.0b`) is treated only as a ref
 python -m pip install -r requirements.txt
 ```
 
-On Kaggle, select **GPU T4 x2**, set **Internet On**, and add `shashi3070/adaptlm` via **Add Data → GitHub**. The notebook automatically copies that repo into `/kaggle/working/adaptlm`. If the real pharma dataset files are absent, it automatically switches to the committed smoke datasets and tiny model so **Run All** completes end-to-end; set `ADAPTLM_FORCE_SMOKE=1` to force that mode. Add the real dataset files before running if you want Qwen3-1.7B-Base results.
+On Kaggle, select **GPU T4 x2**, set **Internet On**, and add `shashi3070/adaptlm` via **Add Data → GitHub**. The notebook automatically copies that repo into `/kaggle/working/adaptlm`. The repository now includes a compact real pharma dataset under `datasets/pharma_real/` and `configs/pharma_qwen.yaml` points to it, so **Run All** uses `Qwen/Qwen3-1.7B-Base` with real data by default. Set `ADAPTLM_FORCE_SMOKE=1` to force the tiny-model smoke fallback if GPUs or downloads are unavailable. Hub kernels are disabled to avoid a missing `triton` dependency in newer Transformers builds.
 
 ## Layout
 
@@ -110,6 +110,21 @@ python scripts/generate_report.py --output-dir outputs/kaggle_run --experiment E
 
 This writes `reports/metrics.csv`, `reports/gpu_history.csv`, and charts from actual evaluation/telemetry files in the chosen output directory.
 
+`scripts/generate_conclusion.py` reads the generated baseline/final evaluation, adaptive report, hardware, status, and data manifest files and writes `summary.json` plus `conclusion.md` into both the output reports folder and a tracked summary folder. Statements are limited to metrics and statuses found in those artifacts.
+
+## Local compact-real suite
+
+```powershell
+$env:PYTHONPATH="src"
+python scripts/run_local_suite.py --config configs/local_6gb.yaml --output-dir outputs/local_suite --summary-dir reports/local_suite
+```
+
+This suite runs baseline evaluation, short LoRA training, one adaptive iteration, final evaluation on the reserved test split, reporting, and conclusion generation on the compact real dataset. On this host it used one RTX 3050 6GB GPU, PyTorch CUDA 12.8, 600 synthetic, 300 verified, 18 validation, 16 test, and 200 general replay examples. Peak allocated GPU memory was 3.299 GB. The generated conclusion is `reports/local_suite/conclusion.md`.
+
+## Saving Kaggle outputs to GitHub
+
+Kaggle does not push outputs automatically. After **Run All**, download `outputs/kaggle_run/adaptlm_results.zip` from the Kaggle Output panel, extract the `reports/` folder locally into `reports/kaggle_run/`, then commit and push. The notebook also writes `conclusion.md` and `summary.json` to `/kaggle/working/adaptlm/reports/kaggle_run` for this purpose. Direct pushes from the notebook require a GitHub token stored as a Kaggle secret and are not enabled here.
+
 ## Tests and lint
 
 ```powershell
@@ -117,8 +132,8 @@ python -m pytest
 python -m ruff check .
 ```
 
-Current local status: 13 tests pass and Ruff reports no issues. See `reports/implementation_report.md` for facts about what was actually executed and what remains unverified.
+Current local status: 15 tests pass and Ruff reports no issues. See `reports/implementation_report.md` for facts about what was actually executed and what remains unverified.
 
 ## Research status
 
-No research hypothesis is claimed as confirmed or refuted. Qwen/Qwen3-1.7B-Base was not trained locally, no dual-GPU hardware was available locally, and no GPU-hour usage is claimed. Run the Kaggle notebook and E0-E7 ablations before drawing conclusions.
+No research hypothesis is claimed as confirmed or refuted. Qwen/Qwen3-1.7B-Base was trained locally on the compact real dataset for two optimizer steps and one adaptive iteration with one RTX 3050 6GB GPU; this verifies execution only, not adaptation quality. Dual-GPU Kaggle execution, the full E0-E7 ablation suite, multi-seed runs, and GPU-hour measurements are not claimed here. Run those before drawing research conclusions.

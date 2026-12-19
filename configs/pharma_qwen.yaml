@@ -46,11 +46,11 @@ controller:
   examples_per_iteration: 1000
   stop_on_no_improvement: true
 data:
-  synthetic_train: datasets/pharma_train_synthetic.jsonl
-  verified_train: datasets/pharma_train_verified.jsonl
-  validation: datasets/pharma_validation.jsonl
-  test: datasets/pharma_test_real.jsonl
-  general_replay: datasets/general_replay.jsonl
+  synthetic_train: datasets/pharma_real/train_synthetic.jsonl
+  verified_train: datasets/pharma_real/train_verified.jsonl
+  validation: datasets/pharma_real/validation.jsonl
+  test: datasets/pharma_real/test_real.jsonl
+  general_replay: datasets/pharma_real/general_replay.jsonl
 evaluation:
   evaluate_general: true
   evaluate_domain: true

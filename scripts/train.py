@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
 from adaptlm.data.ingestion import load_examples
 from adaptlm.training.distributed import DistributedContext, print_hardware_report

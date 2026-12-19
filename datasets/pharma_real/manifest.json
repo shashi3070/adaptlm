@@ -1,0 +1,29 @@
+{
+  "source": "D:\\Project\\python_lib\\colexpand\\data\\processed\\context.jsonl",
+  "counts": {
+    "test_real": 16,
+    "validation": 18,
+    "verified_train": 300,
+    "synthetic_train": 600,
+    "general_replay": 200
+  },
+  "selection": {
+    "health_domains": [
+      "healthcare_claims",
+      "healthcare_pharma"
+    ],
+    "real_sources": [
+      "cms_synpuf_dug",
+      "synthea_csv_dictionary",
+      "verified"
+    ],
+    "target_isolation": "all targets unique across generated groups"
+  },
+  "files": {
+    "test_real": "test_real.jsonl",
+    "validation": "validation.jsonl",
+    "verified_train": "train_verified.jsonl",
+    "synthetic_train": "train_synthetic.jsonl",
+    "general_replay": "general_replay.jsonl"
+  }
+}

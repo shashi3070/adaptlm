@@ -1,0 +1,191 @@
+{
+  "experiment": "local_compact_real",
+  "mode": "compact_real_local",
+  "model_name": "Qwen/Qwen3-1.7B-Base",
+  "generated_at": "2026-12-19T20:09:40.103253+00:00",
+  "hardware": {
+    "cuda_available": true,
+    "torch_cuda_version": "12.8",
+    "gpu_count": 1,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_total_gb": 6.0,
+        "utilization_percent": 17,
+        "available": true
+      }
+    ],
+    "cpu_count": 16,
+    "ram_gb": 5.45,
+    "disk_free_gb": 71.76
+  },
+  "data_manifest": {
+    "source": "datasets/pharma_real",
+    "config": "configs\\local_6gb.yaml",
+    "counts": {
+      "synthetic_train": 600,
+      "verified_train": 300,
+      "validation": 18,
+      "test": 16,
+      "general_replay": 200
+    },
+    "files": {
+      "synthetic_train": "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\train_synthetic.jsonl",
+      "verified_train": "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\train_verified.jsonl",
+      "validation": "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\validation.jsonl",
+      "test": "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\test_real.jsonl",
+      "general_replay": "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\general_replay.jsonl"
+    },
+    "final_test_isolation": "final test used only by final evaluation"
+  },
+  "run_metadata": {
+    "config": "configs\\local_6gb.yaml",
+    "model_name": "Qwen/Qwen3-1.7B-Base",
+    "mode": "compact_real_local",
+    "max_steps": 2,
+    "skip_adaptive": false
+  },
+  "status": {
+    "baseline_evaluation": {
+      "command": [
+        "C:\\Users\\sonal\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "D:\\Project\\python_lib\\adaptlm\\scripts\\evaluate.py",
+        "--config",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\prepared\\config.yaml",
+        "--model-name",
+        "Qwen/Qwen3-1.7B-Base",
+        "--test-file",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\validation.jsonl",
+        "--general-file",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\general_replay.jsonl",
+        "--output-dir",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\baseline"
+      ],
+      "returncode": 0
+    },
+    "train": {
+      "command": [
+        "C:\\Users\\sonal\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "D:\\Project\\python_lib\\adaptlm\\scripts\\train.py",
+        "--config",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\prepared\\config.yaml",
+        "--train-file",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\train_synthetic.jsonl",
+        "--eval-file",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\validation.jsonl",
+        "--output-dir",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite",
+        "--max-steps",
+        "2"
+      ],
+      "returncode": 0
+    },
+    "adaptive": {
+      "command": [
+        "C:\\Users\\sonal\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "D:\\Project\\python_lib\\adaptlm\\scripts\\run_adaptive.py",
+        "--config",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\prepared\\config.yaml",
+        "--train-file",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\prepared\\candidates.jsonl",
+        "--domain-eval",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\validation.jsonl",
+        "--general-eval",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\general_replay.jsonl",
+        "--general-replay",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\general_replay.jsonl",
+        "--output-dir",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\adaptive",
+        "--max-new-tokens",
+        "16"
+      ],
+      "returncode": 0
+    },
+    "final_evaluation": {
+      "command": [
+        "C:\\Users\\sonal\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "D:\\Project\\python_lib\\adaptlm\\scripts\\evaluate.py",
+        "--config",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\prepared\\config.yaml",
+        "--model-name",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\adaptive\\checkpoints\\final",
+        "--test-file",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\test_real.jsonl",
+        "--real-file",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\test_real.jsonl",
+        "--general-file",
+        "D:\\Project\\python_lib\\adaptlm\\datasets\\pharma_real\\general_replay.jsonl",
+        "--output-dir",
+        "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite",
+        "--max-new-tokens",
+        "16"
+      ],
+      "returncode": 0
+    }
+  },
+  "baseline_metrics": {
+    "domain.count": 18.0,
+    "domain.exact_match": 0.0,
+    "domain.word_accuracy": 0.24619125427948957,
+    "domain.semantic": 0.36165017989050185,
+    "general.count": 200.0,
+    "general.exact_match": 0.0,
+    "general.word_accuracy": 0.3356726190476192,
+    "general.semantic": 0.0
+  },
+  "final_metrics": {
+    "domain.count": 16.0,
+    "domain.exact_match": 0.0,
+    "domain.word_accuracy": 0.09347718253968254,
+    "domain.semantic": 0.28664579149335623,
+    "general.count": 200.0,
+    "general.exact_match": 0.0,
+    "general.word_accuracy": 0.30629761904761915,
+    "general.semantic": 0.0,
+    "real_world.overall.count": 16.0,
+    "real_world.overall.exact_match": 0.0,
+    "real_world.overall.word_accuracy": 0.09347718253968254,
+    "real_world.overall.semantic": 0.28664579149335623
+  },
+  "deltas": {
+    "domain.exact_match": 0.0,
+    "domain.word_accuracy": -0.152714,
+    "domain.semantic": -0.075004,
+    "general.exact_match": 0.0,
+    "general.semantic": 0.0
+  },
+  "adaptive": {
+    "selected_total": 2,
+    "iterations": 1,
+    "initial_domain_exact_match": 0.0,
+    "final_domain_exact_match": 0.0,
+    "initial_general_exact_match": 0.0,
+    "final_general_exact_match": 0.0,
+    "total_seconds": 389.670999999973,
+    "decisions": [
+      "wait"
+    ],
+    "replay_ratios": [
+      0.15
+    ]
+  },
+  "gpu": {
+    "samples": 2,
+    "max_allocated_gb": 3.299,
+    "last_allocated_gb": 3.299,
+    "max_utilization_percent": 0.0
+  },
+  "artifacts": {
+    "baseline_evaluation.json": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\baseline_evaluation.json",
+    "final_evaluation.json": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\final_evaluation.json",
+    "adaptive_report.json": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\adaptive_report.json",
+    "hardware.json": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\hardware.json",
+    "run_status.json": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\run_status.json",
+    "data_manifest.json": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\data_manifest.json",
+    "run_metadata.json": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\run_metadata.json",
+    "metrics.csv": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\metrics.csv",
+    "accuracy_comparison.png": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\accuracy_comparison.png",
+    "gpu_memory.png": "D:\\Project\\python_lib\\adaptlm\\outputs\\local_suite\\reports\\gpu_memory.png"
+  }
+}

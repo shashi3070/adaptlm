@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+from pathlib import Path
+
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -14,7 +18,7 @@ from adaptlm.validation.error_analyzer import ErrorAnalyzer
 from adaptlm.validation.real_world import evaluate_real_world
 
 
-def make_predictor(model_name: str, max_new_tokens: int = 32):
+def make_predictor(model_name: str, max_new_tokens: int = 32, base_model_name: str = ""):
     tok = AutoTokenizer.from_pretrained(model_name, use_fast=True)
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
@@ -23,9 +27,19 @@ def make_predictor(model_name: str, max_new_tokens: int = 32):
         if torch.cuda.is_available() and torch.cuda.is_bf16_supported()
         else (torch.float16 if torch.cuda.is_available() else torch.float32)
     )
-    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype).to(
-        "cuda" if torch.cuda.is_available() else "cpu"
-    )
+    adapter_config = Path(model_name) / "adapter_config.json"
+    if adapter_config.exists():
+        config = json.loads(adapter_config.read_text(encoding="utf-8"))
+        base = config.get("base_model_name_or_path") or base_model_name
+        if not base:
+            raise ValueError(f"Adapter checkpoint {model_name} does not declare a base model")
+        model = AutoModelForCausalLM.from_pretrained(base, torch_dtype=dtype)
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, model_name)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype)
+    model = model.to("cuda" if torch.cuda.is_available() else "cpu")
     model.eval()
 
     def predict(examples):
@@ -61,7 +75,7 @@ def main() -> None:
     cfg = ExperimentConfig.from_dict(load_yaml(args.config))
     cfg.output_dir = args.output_dir or cfg.output_dir
     paths = RunPaths.from_output_dir(cfg.output_dir)
-    predictor = make_predictor(args.model_name, args.max_new_tokens)
+    predictor = make_predictor(args.model_name, args.max_new_tokens, cfg.model_name)
     test_examples = load_examples(args.test_file, domain=cfg.domain)
     result = evaluate_predictions(predictor(test_examples), test_examples, semantic=True)
     report: dict[str, object] = {
