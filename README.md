@@ -10,7 +10,7 @@ ColexPand (`shashi0001/colexpand-column-expander-2.0b`) is treated only as a ref
 python -m pip install -r requirements.txt
 ```
 
-On Kaggle, select **GPU T4 x2**, set **Internet On**, and add `shashi3070/adaptlm` via **Add Data → GitHub**. The notebook automatically copies that repo into `/kaggle/working/adaptlm`. The repository now includes a compact real pharma dataset under `datasets/pharma_real/` and `configs/pharma_qwen.yaml` points to it, so **Run All** uses `Qwen/Qwen3-1.7B-Base` with real data by default. Set `ADAPTLM_FORCE_SMOKE=1` to force the tiny-model smoke fallback if GPUs or downloads are unavailable. Hub kernels are disabled to avoid a missing `triton` dependency in newer Transformers builds.
+On Kaggle, select **GPU T4 x2**, set **Internet On**, and add `shashi3070/adaptlm` via **Add Data → GitHub**. The notebook copies that input into `/kaggle/working/adaptlm`, then clones GitHub `main` and refreshes `configs`, `datasets/pharma_real`, `scripts`, `src`, and dependency files because Kaggle GitHub input snapshots can be stale. **Run All** therefore uses `Qwen/Qwen3-1.7B-Base` with real data by default and prints the refreshed commit hash. Set `ADAPTLM_FORCE_SMOKE=1` only for a deliberate tiny-model smoke run; missing real data otherwise raises an error instead of silently switching. Hub kernels are disabled to avoid a missing `triton` dependency in newer Transformers builds.
 
 ## Layout
 
