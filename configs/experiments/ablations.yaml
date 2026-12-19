@@ -1,0 +1,41 @@
+name: experiments
+model_name: Qwen/Qwen3-1.7B-Base
+output_dir: outputs/ablations
+defaults:
+  training:
+    method: lora
+    learning_rate: 0.0001
+    num_train_epochs: 2
+    per_device_train_batch_size: 1
+    gradient_accumulation_steps: 8
+    max_seq_length: 256
+    seed: 42
+  selection:
+    weights:
+      novelty: 0.20
+      difficulty: 0.20
+      diversity: 0.20
+      quality: 0.25
+      uncertainty: 0.15
+experiments:
+  - name: E0_base
+    training: {method: full, num_train_epochs: 0}
+    selection: {strategy: random}
+  - name: E1_random_lora
+    selection: {strategy: random}
+  - name: E2_quality_lora
+    selection: {strategy: quality_only}
+  - name: E3_information_lora
+    selection: {strategy: information_guided}
+  - name: E4_information_fixed_replay
+    selection: {strategy: information_guided}
+    continual_learning: {enabled: true, adaptive: false, initial_replay_ratio: 0.15, previous_domain_ratio: 0.10}
+  - name: E5_information_adaptive_replay
+    selection: {strategy: information_guided}
+    continual_learning: {enabled: true, adaptive: true}
+  - name: E6_synthetic_to_real_feedback
+    selection: {strategy: information_guided}
+    continual_learning: {enabled: true, adaptive: true}
+  - name: E7_full_adaptive
+    selection: {strategy: information_guided}
+    continual_learning: {enabled: true, adaptive: true, distillation_enabled: true}

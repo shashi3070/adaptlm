@@ -1,0 +1,3 @@
+{"input":"abbr: prscrbr_cd\nhints: domain=pharma\nfull:","target":"prescriber code","domain":"pharma","category":"prescriber","source":"verified","quality":1.0,"example_id":"val_001","metadata":{"eval_bucket":"unseen_abbreviation"}}
+{"input":"abbr: ndc_cd\nhints: domain=pharma\nfull:","target":"national drug code","domain":"pharma","category":"drug","source":"verified","quality":1.0,"example_id":"val_002","metadata":{"eval_bucket":"ood"}}
+{"input":"abbr: rx_qty\nhints: domain=pharma\nfull:","target":"prescription quantity","domain":"pharma","category":"prescription","source":"verified","quality":1.0,"example_id":"val_003","metadata":{"eval_bucket":"real_schema"}}

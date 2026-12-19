@@ -1,0 +1,8 @@
+{"input":"abbr: prscrbr_id\nhints: domain=pharma\nfull:","target":"prescriber identifier","domain":"pharma","category":"prescriber","source":"verified","quality":1.0,"example_id":"smoke_001"}
+{"input":"abbr: ndc_prod_id\nhints: domain=pharma\nfull:","target":"national drug code product identifier","domain":"pharma","category":"drug","source":"verified","quality":1.0,"example_id":"smoke_002"}
+{"input":"abbr: rx_trx_cnt\nhints: domain=pharma\nfull:","target":"prescription transaction count","domain":"pharma","category":"prescription","source":"synthetic","quality":0.8,"example_id":"smoke_003"}
+{"input":"abbr: gpi_cd\nhints: domain=pharma\nfull:","target":"generic product identifier code","domain":"pharma","category":"drug","source":"verified","quality":1.0,"example_id":"smoke_004"}
+{"input":"abbr: dspns_qty\nhints: domain=pharma\nfull:","target":"dispensed quantity","domain":"pharma","category":"dispensing","source":"verified","quality":1.0,"example_id":"smoke_005"}
+{"input":"abbr: hcp_spec_cd\nhints: domain=pharma\nfull:","target":"healthcare provider specialty code","domain":"pharma","category":"prescriber","source":"synthetic","quality":0.8,"example_id":"smoke_006"}
+{"input":"abbr: clm_payr_id\nhints: domain=pharma\nfull:","target":"claim payer identifier","domain":"pharma","category":"payer","source":"verified","quality":1.0,"example_id":"smoke_007"}
+{"input":"abbr: pt_age\nhints: domain=pharma\nfull:","target":"patient age","domain":"pharma","category":"patient","source":"verified","quality":1.0,"example_id":"smoke_008"}

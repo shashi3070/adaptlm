@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptlm"
+version = "0.1.0"
+description = "Feedback-driven adaptive learning framework for domain adaptation of small language models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "AdaptLM Contributors"}]
+dependencies = [
+  "pyyaml>=6.0",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "datasets>=2.18",
+  "transformers>=4.40",
+  "accelerate>=0.30",
+  "peft>=0.11",
+  "torch>=2.1",
+  "tqdm>=4.66",
+  "sentence-transformers>=2.7",
+  "evaluate>=0.4.2",
+  "safetensors>=0.4.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.4", "mypy>=1.8"]
+notebook = ["matplotlib>=3.8", "seaborn>=0.13"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+adaptlm = ["py.typed"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 240
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true

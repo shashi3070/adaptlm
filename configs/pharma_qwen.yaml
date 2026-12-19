@@ -1,0 +1,57 @@
+name: pharma_qwen
+model_name: Qwen/Qwen3-1.7B-Base
+output_dir: outputs/pharma_qwen
+domain:
+  name: pharma
+selection:
+  strategy: information_guided
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  weights:
+    novelty: 0.20
+    difficulty: 0.20
+    diversity: 0.20
+    quality: 0.25
+    uncertainty: 0.15
+training:
+  method: lora
+  learning_rate: 0.0001
+  num_train_epochs: 2
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  max_seq_length: 256
+  bf16: false
+  fp16: true
+  gradient_checkpointing: true
+  logging_steps: 10
+  eval_steps: 50
+  save_steps: 100
+  seed: 42
+continual_learning:
+  enabled: true
+  initial_replay_ratio: 0.15
+  previous_domain_ratio: 0.10
+  adaptive: true
+  min_replay_ratio: 0.05
+  max_replay_ratio: 0.50
+  replay_step: 0.05
+  forgetting_threshold: 0.02
+  patience: 2
+  distillation_enabled: false
+distributed:
+  backend: nccl
+  require_dual_gpu: false
+controller:
+  max_iterations: 3
+  examples_per_iteration: 1000
+  stop_on_no_improvement: true
+data:
+  synthetic_train: datasets/pharma_train_synthetic.jsonl
+  verified_train: datasets/pharma_train_verified.jsonl
+  validation: datasets/pharma_validation.jsonl
+  test: datasets/pharma_test_real.jsonl
+  general_replay: datasets/general_replay.jsonl
+evaluation:
+  evaluate_general: true
+  evaluate_domain: true
+  evaluate_real_world: true

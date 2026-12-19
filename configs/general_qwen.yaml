@@ -1,0 +1,29 @@
+name: general_qwen
+model_name: Qwen/Qwen3-1.7B-Base
+output_dir: outputs/general_qwen
+domain:
+  name: general
+selection:
+  strategy: quality_only
+  weights:
+    novelty: 0.1
+    difficulty: 0.1
+    diversity: 0.1
+    quality: 0.6
+    uncertainty: 0.1
+training:
+  method: lora
+  learning_rate: 0.00005
+  num_train_epochs: 1
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4
+  max_seq_length: 256
+continual_learning:
+  enabled: false
+  initial_replay_ratio: 0.0
+  previous_domain_ratio: 0.0
+distributed:
+  backend: nccl
+controller:
+  max_iterations: 1
+  examples_per_iteration: 1000
